@@ -28,9 +28,9 @@ SocialMedia verwaltet die abonnierten Keywords in einer ```HashMap<String,Long>`
 Die gefunden Messages werden in einer ```List<String> message``` verwaltet.
 <br>
 <br>
-Ein SocialMedia kann ein oder mehrere ```SocialMediaListener``` besitzen, diese werden in ```List<SocialMediaListener> socialMediaListeners ```verwaltet. SocialMediaListener müssen das Interface SocialMediaListener implementieren. Das Interface besitzt zwei Funktionen.
+Ein SocialMedia kann ein oder mehrere ```SocialMediaListener``` besitzen, diese werden in ```List<SocialMediaListener> socialMediaListeners ```verwaltet. SocialMediaListener müssen das Interface SocialMediaListener implementieren. Das Interface besitzt zwei Funktionen
 ```SocialMediaListener.updateSocialMediaMessage(SocialMedia socialMedia, List<String> message)``` und    
-```SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```. Wird eine neue Nachricht gefunden und erfolgreich entschlüsselt wird sie der ```List<String> message```des jeweiligen ```SocialMedia```hinzugefügt und alle ```SocialMediaListener```des jeweiligen ```SocialMedia```werden mit der kompletten ```List<String> message```benachrichtigt.
+```SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```.<br> Wird eine neue Nachricht gefunden und erfolgreich entschlüsselt wird sie der ```List<String> message```des jeweiligen ```SocialMedia```hinzugefügt und alle ```SocialMediaListener```des jeweiligen ```SocialMedia```werden mit der kompletten ```List<String> message```benachrichtigt.
 Das beinhaltet auch sämtliche vorherigen Einträge in der MessageList und nicht nur die neu gefundene Message. 
 Beispiel: Befindet sich in der message Liste bereits das Wort "Hund" und es wird die Nachricht "Katze" der message hinzugefügt wird an alle SocialMediaListener eine Liste bestehend aus "Hund" und "Katze" übergeben. Wird nun ein weiteres Wort "Auto" gefunden wird eine Liste bestehend aus "Hund", "Katze" und "Auto" an alle Listener übergeben.
        
