@@ -51,31 +51,48 @@ Die gefunden Messages werden in einer ```List<String> message``` verwaltet. Wird
 ### Unterstützte Implementationen
 Reddit und Imgur werden unterstützt.
 
+# Android
 
-Verwendeter Algorithmus
-Der zur verschlüsselung verwendete Algorithmus wurde im Rahmen des zugehörigen Projekts [LINK](link zu PC-Repository) entwickelt, seine Funktionsweise wird hier (RandomLSB) erklärt.
+## ImageSteg
+Diese Klasse (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in Bildern. Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
 
-Verwendung des Seeds
+### Unterstützte Formate
+Unterstützt wird ausschließlich das Format PNG mit einer Bittiefe von 24 oder 32 (siehe [Erklärungen LINK](#erklaerungen)).
 
-### Generall 
-SocialMedia Abstract Class:
+### Verwendeter Algorithmus
+Der zur verschlüsselung verwendete Algorithmus wurde im Rahmen des zugehörigen Projekts [LINK](link zu PC-Repository) entwickelt, seine Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) erklärt.
 
-The SocialMedia Abstract Class has 4  main usages:
-1. postToSocialNetwork: used to post Data under a specific keyword (keyword can affect title of the post or other meta data depending on the SocialMedia)
-2. startSearch/stopSearch: starts/stops the Search for the initalised SocialMedia with the susbcribed Keywords
-3. subscribeToKeyword/unsuscbribeKeyword: adds/removes keywords that are used for the search
-4. addAsListener/removeAsListener: adds/removes SocialMediaListeners to the Listeners that the results of startSearch will be published to
+### Verwendung des Seeds
+Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die Auswahl der für die Verschlüsselung verwendeten Pixel. Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen Standard-Seed.
 
-To post data to a SocialMedia we need to first aquire authorization from a user to post to a SocialMedia Account. This is done via the OAuth2 Protocoll. The User has to Login to their Social Media via a WebView. This WebView returns a AccesToken in form of a String which can be used to authorize a post. 
-To set the AccesToken you need to call setToken(Token token) on the SocialMedia Object. The T
+### Konstruktor
+Bei Erstellung eines Objektes der Klasse ImageSteg können dem Konstruktor zwei Optionen (Booleans) übergeben werden, deren Bedeutung nachfolgend erklärt wird. Die Nutzung des default-Konstruktors `ImageSteg()` entspricht `ImageSteg(useDefaultHeader = true, useTransparent = false)`.
 
-The keywords are stored with a long lastTimeChecked in a HashMap which tracks the last time the SocialMedia searched for entrys for that keyword
+#### boolean useDefaultHeader
+>**kurz:**
+>- 	`true`: der versteckten Nachricht wird ein (nicht zusätzlich verschlüsselter) Header 		>	hinzugefügt, die Methoden `decode(...)` und `isSteganographicData(...)` können bei der 		>	Entschlüsselung verwendet werden
+>- 	`false`: die Nachricht wird unverändert verschlüsselt, bei der Dekodierung muss 			>	`decodeRaw(...)` verwendet werden. `isSteganographicData(...)` gibt immer `false` zurück.
+Die versteckte Nachricht kann zusätzlich mit einem Header versehen werden, der die Identifikation dieses Projekts und die Länge der versteckten Nachricht beinhaltet. Um die Methoden `decode(...)` und `isSteganographicData(...)` bei der Dekodierung nutzen zu können, muss diese Option auf `true` gesetzt werden.
 
+Die Inklusion eines Headers vermindert jedoch die Sicherheit der versteckten Nachricht. Sollte ein Angreifer den verwendeten Algorithmus kennen, muss er "lediglich" alle möglichen seeds (Datentyp long) durchgehen. Sobald er den Header lesen kann, ist auch der Rest der Nachricht korrekt extrahiert worden, selbst wenn die Nachricht zusätzlich verschlüsselt wurde.
 
+Um dies zu vermeiden, kann auf den Header verzichtet werden. Zur Dekodierung muss dann allerdings die Methode `decodeRaw(...)` verwendet werden und die Länge der Nachricht (in Bytes) bekannt sein. Die Methode `isSteganographicData(...)` gibt bei einem so bearbeiteten Bild immer `false` zurück.
+
+#### boolean useTransparent(aktuell ohne Nutzen):
+>**kurz:**
+>- 	aktuell ohne Auswirkungen (immer false), da die Verwendung transparenter Pixel auf Android 		zu Fehlern führt
+
+Diese Option wird nur beibehalten, um die Unterschiede zur [PC-Version](Link zu PC-Version) dieses Projekts möglichst gering zu halten und eine eventuelle Erweiterung zu erleichtern. Sie hat aktuell keine Funktion, da teilweise oder vollständig transparente Pixel auf Android ohnehin nicht unterstützt werden können (siehe [Erklärungen LINK](#erklaerungen)).
+
+### Bekannte Probleme
+- Nicht alle PNG-Bilder können korrekt steganographisch verschlüsselt werden (siehe [Erklärungen LINK](#erklaerungen)).
+- Die Verwendung teilweise oder vollständig transparenter Pixel ist nicht möglich (siehe [Erklärungen LINK](#erklaerungen)).
 
 ### Code-Beispiele ImageSteg
-Benutzung von ImageSteg unter Verwendung des **default constructors** (mit default header):
 ```java
+// Default Constructor
+/////////////////////////////////////////////////////
+
 // Variables
 // -------------------------------------------------
 byte[] message2Hide = "Hello World".getBytes();
@@ -94,7 +111,6 @@ byte[] hiddenMessage = steganography.decode(steganographicImage);
 // or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // if a custom seed was used
  ```
  
-Benutzung von ImageSteg **ohne default header**:
  ```java
 // No Header
 /////////////////////////////////////////////////////
@@ -117,3 +133,26 @@ int length = message2Hide.length; // must be known by decoding party
 byte[] hiddenMessage = steganography.decodeRaw(length, steganographicImage);
 // or byte[] hiddenMessage = steganography.decode(length, steganographicImage, seed); // if a custom seed was used
  ```
+ 
+### Erklärungen
+
+#### Ausschließliche Unterstützung von PNG
+In diesem Projekt wird die native Android-Klasse "android.graphics.Bitmap" (Bitmap) genutzt, um Nachrichten in Bildern zu verstecken. Es können zwar viele Bildformate in ein Bitmap-Objekt gelesen werden, nach Bearbeitung kann dieses aber nur in die verlustfreien Formate PNG und WEBP_lossless geschrieben werden. Da wir WEBP im Rahmen dieses Projektes nicht verwendet haben, wird nur PNG unterstützt.
+
+#### Nur Farbtiefen von 24 und 32 Bit
+Der verwendete Algorithmus bearbeitet Pixel im RGB-Farbraum. Er verlässt sich hierbei auf die Repräsentation eines Farbkanals als Byte. Farbtiefen unter 24 Bit verwenden eine andere Darstellung und werden daher nicht unterstützt.
+
+#### Ausschluss (teilweise) transparenter Pixel
+In diesem Projekt wird die native Android-Klasse "android.graphics.Bitmap" (Bitmap) genutzt, um Nachrichten in Bildern zu verstecken. Sie dient als Android-Alternative zur Java-Klasse "java.awt.image.BufferedImage". Im Gegensatz zu letztgenannter verhält sich Bitmap beim Ändern von Pixeln jedoch unpräzise. Statt der gewünschten Pixelfarbe wird häufig ein Wert eingetragen, der dieser nur nahe kommt.
+
+Dieses Verhalten ist von Android leider nicht dokumentiert. Durch Tests wurde herausgefunden, dass Wertänderungen wahrscheinlicher werden, wenn
+
+- der Wert des Alpha-Kanals nicht 255 ist
+- das Bild nicht den Farbraum sRGB besitzt
+
+Im Rahmen der Tests wurden keine Ungenauigkeiten festgestellt, wenn diese beiden Bedingungen nicht zutreffen. Bei der Bearbeitung eines Bildes werden also folgende Schritte unternommen:
+
+1. 	Vollständig oder teilweise transparente Pixel werden nicht verwendet 
+2. 	Wenn ein Bild genutzt werden soll, dessen Farbraum nicht sRGB ist, wird dieser auf sRGB 		gesetzt
+	- 	dafür wird API Level 29 benötigt. Sollte das Gerät dies nicht erfüllen, wird die 				Bearbeitung dennoch fortgesetzt
+3. 	Wenn bei der Verschlüsselung Ungenauigkeiten festgestellt werden, wird die Bearbeitung 			abgebrochen und eine Exception geworfen.
