@@ -16,19 +16,19 @@ The Library contains:
 
 
 ### SocialMedia
-Diese abstrakte Klasse ```SocialMedia``` dient zum posten, suchen und decoden der gefundenen Nachrichten in sozialen Netzwerken. Gefundene Nachrichten werden ```SocialMediaListener```, welche sich bei dem jeweiligen ```SocialMedia``` als Observer geadded haben als List<String> übergeben.
+Diese abstrakte Klasse ```SocialMedia``` dient zum posten, suchen und decoden der gefundenen Nachrichten in sozialen Netzwerken. Gefundene Nachrichten werden ```SocialMediaListener```, welche sich bei dem jeweiligen ```SocialMedia``` als Observer geadded haben übergeben.
 Gesucht werden kann mit mehreren Keywords. Diese können seperat oder als Map dem SocialMedia übergeben werden.
 
 
 ### Grundlegende Funktionsweise
 
-SocialMedia verwaltet die abonnierten Keywords in einer ```HashMap<String,Long>```. Der String beschreibt das Keyword, der Long beschreibt wann für dieses Keyword das letzte mal gesucht wurde um Overhead und doppelte Einträge zu vermeiden.
+SocialMedia verwaltet die abonnierten Keywords in einer ```HashMap<String,Long>```. Der ```String``` beschreibt das Keyword, der ```Long``` beschreibt wann für dieses Keyword das letzte mal gesucht wurde um Overhead und doppelte Einträge zu vermeiden.
 <br>
 Die gefunden Messages werden in einer ```List<String> message``` verwaltet.
 <br>
 Ein SocialMedia kann ein oder mehrere ```SocialMediaListener``` besitzen, diese werden in ```List<SocialMediaListener> socialMediaListeners ```verwaltet. SocialMediaListener müssen das Interface SocialMediaListener implementieren. Das Interface besitzt zwei Funktionen.
 ```SocialMediaListener.updateSocialMediaMessage(SocialMedia socialMedia, List<String> message)``` und    
-SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked);
+```SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```.
        
 
 
