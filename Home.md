@@ -1,14 +1,15 @@
 Welcome to the SharksystemsSteganographyAndroid wiki!
 
-SharksystemsSteganographyAndroid is a Project for publishing and receiving steganographed messages via Social Medias.
-This Library contains Java-Classes made for Android and will not run on "conventional" Java RE. For the standard Java Version check out: LINK
+SharksystemsSteganographyAndroid ist ein Projekt zum verstecken, veröffentlichen und finden von Nachrichten in sozialen Netzwerken.
+Die Bibliothek enthält Java-Klassen speziell für Android und ist nicht lauffähig auf der Java RE. Für die Java Version check hier:
+LINK
 <br>
 <br>
-The Library contains:
- * Interface Steganography used to hide messages inside data such as PNG Files. 
- * SocialMedia Abstract Class used to publish, search and decode found messages 
- * OAuth2 implementation for Reddit and Imgur required to post data
- * Implementation for persisting Keywords and the last time they were searched for for the SocialMedia
+Die Bibliothek enthält:
+*  Interface ```Steganography``` zum verschlüssen von Nachrichten in Daten wie PNG Files.
+* Abstrakte Klasse ```SocialMedia``` zum publishen, suchen und decoden der Nachrichten
+*  fertige OAuth2 implementation für Reddit und Imgur
+* Implementation zum persistieren der Keywords und dazugehörigen letzten gecheckten Zeitpunkt
 
 
 
