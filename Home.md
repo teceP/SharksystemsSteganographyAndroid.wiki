@@ -24,11 +24,15 @@ Gesucht werden kann mit mehreren Keywords. Diese können seperat oder als Map de
 
 SocialMedia verwaltet die abonnierten Keywords in einer ```HashMap<String,Long>```. Der ```String``` beschreibt das Keyword, der ```Long``` beschreibt wann für dieses Keyword das letzte mal gesucht wurde um Overhead und doppelte Einträge zu vermeiden.
 <br>
+<br>
 Die gefunden Messages werden in einer ```List<String> message``` verwaltet.
+<br>
 <br>
 Ein SocialMedia kann ein oder mehrere ```SocialMediaListener``` besitzen, diese werden in ```List<SocialMediaListener> socialMediaListeners ```verwaltet. SocialMediaListener müssen das Interface SocialMediaListener implementieren. Das Interface besitzt zwei Funktionen.
 ```SocialMediaListener.updateSocialMediaMessage(SocialMedia socialMedia, List<String> message)``` und    
-```SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```.
+```SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```. Wird eine neue Nachricht gefunden und erfolgreich entschlüsselt wird sie der ```List<String> message```des jeweiligen ```SocialMedia```hinzugefügt und alle ```SocialMediaListener```des jeweiligen ```SocialMedia```werden mit der kompletten ```List<String> message```benachrichtigt.
+Das beinhaltet auch sämtliche vorherigen Einträge in der MessageList und nicht nur die neu gefundene Message. 
+Beispiel: Befindet sich in der message Liste bereits das Wort "Hund" und es wird die Nachricht "Katze" der message hinzugefügt wird an alle SocialMediaListener eine Liste bestehend aus "Hund" und "Katze" übergeben. Wird nun ein weiteres Wort "Auto" gefunden wird eine Liste bestehend aus "Hund", "Katze" und "Auto" an alle Listener übergeben.
        
 
 
