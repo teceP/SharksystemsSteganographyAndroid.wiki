@@ -89,10 +89,8 @@ Diese Option wird nur beibehalten, um die Unterschiede zur [PC-Version](Link zu 
 - Die Verwendung teilweise oder vollständig transparenter Pixel ist nicht möglich (siehe [Erklärungen LINK](#erklaerungen)).
 
 ### Code-Beispiele ImageSteg
+Benutzung von ImageSteg unter Verwendung des **default constructors** (mit default header):
 ```java
-// Default Constructor
-/////////////////////////////////////////////////////
-
 // Variables
 // -------------------------------------------------
 byte[] message2Hide = "Hello World".getBytes();
@@ -111,6 +109,7 @@ byte[] hiddenMessage = steganography.decode(steganographicImage);
 // or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // if a custom seed was used
  ```
  
+Benutzung von ImageSteg **ohne default header**:
  ```java
 // No Header
 /////////////////////////////////////////////////////
