@@ -1,0 +1,139 @@
+Welcome to the SharksystemsSteganographyAndroid wiki!
+
+SharksystemsSteganographyAndroid is a Project for publishing and receiving steganographed messages via Social Medias.
+This Library contains Java-Classes made for Android and will not run on "conventional" Java RE. For the standard Java Version check out: LINK
+<br>
+<br>
+The Library contains:
+ * Interface Steganography used to hide messages inside data such as PNG Files. 
+ * SocialMedia Abstract Class used to publish, search and decode found messages 
+ * OAuth2 implementation for Reddit and Imgur required to post data
+ * Implementation for persisting Keywords and the last time they were searched for for the SocialMedia
+
+
+
+## APIs
+### Generall 
+SocialMedia Abstract Class:
+
+The SocialMedia Abstract Class has 4  main usages:
+1. postToSocialNetwork: used to post Data under a specific keyword (keyword can affect title of the post or other meta data depending on the SocialMedia)
+2. startSearch/stopSearch: starts/stops the Search for the initalised SocialMedia with the susbcribed Keywords
+3. subscribeToKeyword/unsuscbribeKeyword: adds/removes keywords that are used for the search
+4. addAsListener/removeAsListener: adds/removes SocialMediaListeners to the Listeners that the results of startSearch will be published to
+
+To post data to a SocialMedia we need to first aquire authorization from a user to post to a SocialMedia Account. This is done via the OAuth2 Protocoll. The User has to Login to their Social Media via a WebView. This WebView returns a AccesToken in form of a String which can be used to authorize a post. 
+To set the AccesToken you need to call setToken(Token token) on the SocialMedia Object. The T
+
+The keywords are stored with a long lastTimeChecked in a HashMap which tracks the last time the SocialMedia searched for entrys for that keyword
+
+
+
+
+
+## Steganography
+
+
+## ImageSteg
+Diese Klasse (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in Bildern. Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
+
+### Unterstützte Formate
+Unterstützt wird ausschließlich das Format PNG mit einer Bittiefe von 24 oder 32 (siehe [Erklärungen LINK](#erklaerungen)).
+
+### Verwendeter Algorithmus
+Der zur verschlüsselung verwendete Algorithmus wurde im Rahmen des zugehörigen Projekts [LINK](link zu PC-Repository) entwickelt, seine Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) erklärt.
+
+### Verwendung des Seeds
+Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die Auswahl der für die Verschlüsselung verwendeten Pixel. Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen Standard-Seed.
+
+### Konstruktor
+Bei Erstellung eines Objektes der Klasse ImageSteg können dem Konstruktor zwei Optionen (Booleans) übergeben werden, deren Bedeutung nachfolgend erklärt wird. Die Nutzung des default-Konstruktors `ImageSteg()` entspricht `ImageSteg(useDefaultHeader = true, useTransparent = false)`.
+
+#### boolean useDefaultHeader
+>**kurz:**
+>- 	`true`: der versteckten Nachricht wird ein (nicht zusätzlich verschlüsselter) Header 		>	hinzugefügt, die Methoden `decode(...)` und `isSteganographicData(...)` können bei der 		>	Entschlüsselung verwendet werden
+>- 	`false`: die Nachricht wird unverändert verschlüsselt, bei der Dekodierung muss 			>	`decodeRaw(...)` verwendet werden. `isSteganographicData(...)` gibt immer `false` zurück.
+Die versteckte Nachricht kann zusätzlich mit einem Header versehen werden, der die Identifikation dieses Projekts und die Länge der versteckten Nachricht beinhaltet. Um die Methoden `decode(...)` und `isSteganographicData(...)` bei der Dekodierung nutzen zu können, muss diese Option auf `true` gesetzt werden.
+
+Die Inklusion eines Headers vermindert jedoch die Sicherheit der versteckten Nachricht. Sollte ein Angreifer den verwendeten Algorithmus kennen, muss er "lediglich" alle möglichen seeds (Datentyp long) durchgehen. Sobald er den Header lesen kann, ist auch der Rest der Nachricht korrekt extrahiert worden, selbst wenn die Nachricht zusätzlich verschlüsselt wurde.
+
+Um dies zu vermeiden, kann auf den Header verzichtet werden. Zur Dekodierung muss dann allerdings die Methode `decodeRaw(...)` verwendet werden und die Länge der Nachricht (in Bytes) bekannt sein. Die Methode `isSteganographicData(...)` gibt bei einem so bearbeiteten Bild immer `false` zurück.
+
+#### boolean useTransparent(aktuell ohne Nutzen):
+>**kurz:**
+>- 	aktuell ohne Auswirkungen (immer false), da die Verwendung transparenter Pixel auf Android 		zu Fehlern führt
+
+Diese Option wird nur beibehalten, um die Unterschiede zur [PC-Version](Link zu PC-Version) dieses Projekts möglichst gering zu halten und eine eventuelle Erweiterung zu erleichtern. Sie hat aktuell keine Funktion, da teilweise oder vollständig transparente Pixel auf Android ohnehin nicht unterstützt werden können (siehe [Erklärungen LINK](#erklaerungen)).
+
+### Bekannte Probleme
+- Nicht alle PNG-Bilder können korrekt steganographisch verschlüsselt werden (siehe [Erklärungen LINK](#erklaerungen)).
+- Die Verwendung teilweise oder vollständig transparenter Pixel ist nicht möglich (siehe [Erklärungen LINK](#erklaerungen)).
+
+### Code-Beispiele ImageSteg
+```java
+// Default Constructor
+/////////////////////////////////////////////////////
+
+// Variables
+// -------------------------------------------------
+byte[] message2Hide = "Hello World".getBytes();
+byte[] imageFileAsByteArray = Files.readAllBytes(new File("/path/to/anImage.png").toPath());
+Steganography steganography = new ImageSteg();
+long seed = 1234L;  // optional, can be used to influence how the message is hidden in the image
+
+// Encode
+// -------------------------------------------------
+byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide);
+// or byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide, seed); // to use a custom seed
+
+// Decode
+// -------------------------------------------------
+byte[] hiddenMessage = steganography.decode(steganographicImage);
+// or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // if a custom seed was used
+ ```
+ 
+ ```java
+// No Header
+/////////////////////////////////////////////////////
+
+// Variables
+// -------------------------------------------------
+byte[] message2Hide = "Hello World".getBytes();
+byte[] imageFileAsByteArray = Files.readAllBytes(new File("/path/to/anImage.png").toPath());
+Steganography steganography = new ImageSteg(false, false);
+long seed = 1234L;  // optional, can be used to influence how the message is hidden in the image
+
+// Encode
+// -------------------------------------------------
+byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide);
+// or byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide, seed); // to use a custom seed
+
+// Decode
+// -------------------------------------------------
+int length = message2Hide.length; // must be known by decoding party
+byte[] hiddenMessage = steganography.decodeRaw(length, steganographicImage);
+// or byte[] hiddenMessage = steganography.decode(length, steganographicImage, seed); // if a custom seed was used
+ ```
+ 
+### Erklärungen
+
+#### Ausschließliche Unterstützung von PNG
+In diesem Projekt wird die native Android-Klasse "android.graphics.Bitmap" (Bitmap) genutzt, um Nachrichten in Bildern zu verstecken. Es können zwar viele Bildformate in ein Bitmap-Objekt gelesen werden, nach Bearbeitung kann dieses aber nur in die verlustfreien Formate PNG und WEBP_lossless geschrieben werden. Da wir WEBP im Rahmen dieses Projektes nicht verwendet haben, wird nur PNG unterstützt.
+
+#### Nur Farbtiefen von 24 und 32 Bit
+Der verwendete Algorithmus bearbeitet Pixel im RGB-Farbraum. Er verlässt sich hierbei auf die Repräsentation eines Farbkanals als Byte. Farbtiefen unter 24 Bit verwenden eine andere Darstellung und werden daher nicht unterstützt.
+
+#### Ausschluss (teilweise) transparenter Pixel
+In diesem Projekt wird die native Android-Klasse "android.graphics.Bitmap" (Bitmap) genutzt, um Nachrichten in Bildern zu verstecken. Sie dient als Android-Alternative zur Java-Klasse "java.awt.image.BufferedImage". Im Gegensatz zu letztgenannter verhält sich Bitmap beim Ändern von Pixeln jedoch unpräzise. Statt der gewünschten Pixelfarbe wird häufig ein Wert eingetragen, der dieser nur nahe kommt.
+
+Dieses Verhalten ist von Android leider nicht dokumentiert. Durch Tests wurde herausgefunden, dass Wertänderungen wahrscheinlicher werden, wenn
+
+- der Wert des Alpha-Kanals nicht 255 ist
+- das Bild nicht den Farbraum sRGB besitzt
+
+Im Rahmen der Tests wurden keine Ungenauigkeiten festgestellt, wenn diese beiden Bedingungen nicht zutreffen. Bei der Bearbeitung eines Bildes werden also folgende Schritte unternommen:
+
+1. 	Vollständig oder teilweise transparente Pixel werden nicht verwendet 
+2. 	Wenn ein Bild genutzt werden soll, dessen Farbraum nicht sRGB ist, wird dieser auf sRGB 		gesetzt
+	- 	dafür wird API Level 29 benötigt. Sollte das Gerät dies nicht erfüllen, wird die 				Bearbeitung dennoch fortgesetzt
+3. 	Wenn bei der Verschlüsselung Ungenauigkeiten festgestellt werden, wird die Bearbeitung 			abgebrochen und eine Exception geworfen.
