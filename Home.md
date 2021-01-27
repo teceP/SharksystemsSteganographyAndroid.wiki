@@ -16,10 +16,26 @@ The Library contains:
 
 
 ### SocialMedia
-Diese Klasse (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in Bildern. Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
+Diese abstrakte Klasse ```SocialMedia``` dient zum posten, suchen und decoden der gefundenen Nachrichten in sozialen Netzwerken. Gefundene Nachrichten werden ```SocialMediaListener```, welche sich bei dem jeweiligen ```SocialMedia``` als Observer geadded haben als List<String> übergeben.
+Gesucht werden kann mit mehreren Keywords. Diese können seperat oder als Map dem SocialMedia übergeben werden.
+
+
+### Grundlegende Funktionsweise
+
+SocialMedia verwaltet die abonnierten Keywords in einer ```HashMap<String,Long>```. Der String beschreibt das Keyword, der Long beschreibt wann für dieses Keyword das letzte mal gesucht wurde um Overhead und doppelte Einträge zu vermeiden.
+<br>
+Die gefunden Messages werden in einer ```List<String> message``` verwaltet.
+<br>
+Ein SocialMedia kann ein oder mehrere ```SocialMediaListener``` besitzen, diese werden in ```List<SocialMediaListener> socialMediaListeners ```verwaltet. SocialMediaListener müssen das Interface SocialMediaListener implementieren. Das Interface besitzt zwei Funktionen.
+```SocialMediaListener.updateSocialMediaMessage(SocialMedia socialMedia, List<String> message)``` und    
+SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked);
+       
+
+
 
 ### Unterstützte Implementationen
-Unterstützt wird ausschließlich das Format PNG mit einer Bittiefe von 24 oder 32 (siehe Erklärungen LINK).
+Reddit und Imgur werden unterstützt.
+
 
 Verwendeter Algorithmus
 Der zur verschlüsselung verwendete Algorithmus wurde im Rahmen des zugehörigen Projekts [LINK](link zu PC-Repository) entwickelt, seine Funktionsweise wird hier (RandomLSB) erklärt.
