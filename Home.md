@@ -18,37 +18,27 @@ Die Bibliothek enthält:
 
 ### SocialMedia
 Diese abstrakte Klasse ```SocialMedia``` dient zum posten, suchen und decoden der gefundenen Nachrichten in sozialen Netzwerken. Gefundene Nachrichten werden ```SocialMediaListener```, welche sich bei dem jeweiligen ```SocialMedia``` als Observer geadded haben übergeben.
-Gesucht werden kann mit mehreren Keywords. Diese können seperat oder als Map dem SocialMedia übergeben werden.
-Zum Posten auf ein soziales Netzwerk werden ```byte[]```, der dazugehörige Datentyp und das Keyword unter dem gepostet werden soll, sowie ein Token für die Authorization verwendet. 
+Gesucht werden kann mit mehreren Keywords. 
 
 
 ### Grundlegende Funktionsweise
 
-Zum Posten auf ein ```SocialMedia```muss zunächst eine berechtigung von der jeweiligen API eingeholt werden. Das passiert hier mit dem OAuth2 Protokoll. Der AccessToken muss nun dem ```SocialMedia``` via ```setToken(Token token)```übergeben werden. Somit ist die App berechtigt für den Nutzer ein Bild zu posten. 
-Zum Posten wird dann an dem ```SocialMedia```die Funktion ```postToSocialNetwork(byte[] media, MediaType mediaType, String keyword)``` aufgerufen. 
+Die Abstrakte Klasse SocialMedia funktioniert nach dem Prinzip eines Controllers und verwaltet folgende interne Klassenvariablen:
 <br>
 <br>
-Zum suchen auf einem sozialen Netzwerk wird kein Token benötigt. Hierfür wird die Funktion ```startSearch()``` verwendet. Hierbei wird nach abonnierten Keywords gefiltert.
+```private Token token``` verwaltet das für das posten notwendige OAuth2 Access-Token. Dies ist ein Authorization Porotokoll, welches es App-Entwickler erlaubt, nach Bestätigung des Nutzers für diesen auf seinen Account zuzugreifen und diesen zu bearbeiten. Es muss vor einen Post mit ```setToken(Token token)``` gesetzt werden. 
 <br>
 <br>
-Ein ```SocialMedia``` kann ein oder mehrere ```SocialMediaListener``` besitzen, diese werden in ```List<SocialMediaListener> socialMediaListeners ```verwaltet. SocialMediaListener müssen das Interface SocialMediaListener implementieren. Das Interface besitzt zwei Funktionen
-```SocialMediaListener.updateSocialMediaMessage(SocialMedia socialMedia, List<String> message)``` und    
-```SocialMediaListener.updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```.<br> Wird eine neue Nachricht gefunden und erfolgreich entschlüsselt wird sie der ```List<String> message```des jeweiligen ```SocialMedia```hinzugefügt und alle ```SocialMediaListener```des jeweiligen ```SocialMedia```werden mit der kompletten ```List<String> message```benachrichtigt.
-Das beinhaltet auch sämtliche vorherigen Einträge in der MessageList und nicht nur die neu gefundene Message. <br>
-_Beispiel:_ Befindet sich in der message Liste bereits das Wort "Hund" und es wird die Nachricht "Katze" der message hinzugefügt wird an alle SocialMediaListener eine Liste bestehend aus "Hund" und "Katze" übergeben. Wird nun ein weiteres Wort "Auto" gefunden wird eine Liste bestehend aus "Hund", "Katze" und "Auto" an alle Listener übergeben.
+```private SocialMediaModel socialMediaModel``` verwaltet die Keywords und wann für das jeweilige Keyword das letzte mal gesucht wurde, um Overhead zu vermeiden. Dies geschieht in einer ```HashMap<String,Long>```. Es verwaltet außerdem die gefundenen Messages in einer ```List<String>```. Hierfür gibt es etliche unterschiedliche Getter und Setter (einzelne Funktionen werden später näher erläutert).
 <br>
 <br>
-SocialMedia verwaltet die abonnierten Keywords in einer ```HashMap<String,Long>```. Der ```String``` beschreibt das Keyword, der ```Long``` beschreibt wann für dieses Keyword das letzte mal gesucht wurde um Overhead und doppelte Einträge zu vermeiden.
-Ändert sich der Long Wert zu einem Keyword werden alle ```SocialMediaListener```benachrichtigt, dass für dieses Keyword sich der Long Wert verändert hat.
-<br>
-<br>
-Die gefunden Messages werden in einer ```List<String> message``` verwaltet. Wird eine neue Nachricht hinzugefügt werden alle ```SocialMediaListener``` benachrichtigt.
+```protected List<SocialMediaListener> socialMediaListeners``` verwaltet die Observer, an die Änderungen im ```SocialMediaModel```gepublished werden sollen. Observer müssen das Interface ```SocialMediaListener``` Implementieren.
+ Wird für ein in dem ```ScialMediaModel``` gespeichertes Keyword gesucht, wird der Zeitpunkt der letzten suche für dieses Keyword in dem ```SocialMediaModel```geupdated und an alle ```SocialMediaListener``` via ```updateSocialMediaLastTimeChecked(SocialMedia socialMedia, String keyword, long lastTimeChecked)```übergeben. 
+<br> 
+Wird eine Nachricht erfolgreich gefunden und entschlüsselt wird diese der ```List<String> message```des ```SocialMediaModels```hinzugefügt und die komplette ```List<String> message``` wird allen Observern via ```updateSocialMediaMessage(SocialMedia socialMedia, List<String> messages)```übergeben. Das beinhaltet nicht nur die neu gefundenen Nachrichten sondern auch sämtliche vorherigen Einträge in der MessageList. <br>
+_Beispiel:_ Befindet sich in der message Liste bereits das Wort "Hund" und es wird die Nachricht "Katze" der message hinzugefügt wird an alle Observer eine Liste bestehend aus "Hund" und "Katze" übergeben. Wird nun ein weiteres Wort "Auto" gefunden wird eine Liste bestehend aus "Hund", "Katze" und "Auto" an alle Listener übergeben.
 
-
-       
-
-
-
+      
 ### Unterstützte Implementationen
 Reddit und Imgur werden unterstützt.
 
