@@ -23,7 +23,7 @@ Gesucht werden kann mit mehreren Keywords.
 
 ### Grundlegende Funktionsweise
 
-Die Abstrakte Klasse SocialMedia funktioniert nach dem Prinzip eines Controllers. Die jeweiligen Abstraktionen (Reddit und Imgur) realisieren die Social Media abhängigen Verbindungen und Anfragen. 
+Die Abstrakte Klasse SocialMedia funktioniert nach dem Prinzip eines Controllers. 
 Die Klasse verwaltet folgende interne Klassenvariablen:
 <br>
 <br>
@@ -41,6 +41,9 @@ _Beispiel:_ Befindet sich in der message Liste bereits das Wort "Hund" und es wi
 
 
 ```public static final Integer DEFAULT_INTERVALL = 5```verwaltet das Such-Intervall in Minuten. Das bedeutet das nach 5 Minuten für jedes Keyword im ```SocialMediaModel```neu gesucht wird.
+<br>
+<br>
+Die jeweiligen Abstraktionen (Reddit und Imgur) verwalten die Social Media abhängigen Verbindung-Services. Reddits Verbindungs-Service ist hierbei die Klassenvariable ```private RedditSubscriptionDeamon redditSubscriptionDeamon```. Analog dazu verwaltet Imgur einen Verbindungs-Service in der Klassenvaribale ```private ImgurSubscriptionDeamon imgurSubscriptionDeamon```.
 
       
 ### Unterstützte Implementationen
