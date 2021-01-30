@@ -24,7 +24,7 @@ Gesucht werden kann mit mehreren Keywords.
 ### Grundlegende Funktionsweise
 
 Die Abstrakte Klasse SocialMedia funktioniert nach dem Prinzip eines Controllers. Die jeweiligen Abstraktionen (Reddit und Imgur) realisieren die Social Media abhängigen Verbindungen und Anfragen. 
-Sie verwaltet folgende interne Klassenvariablen:
+Die Klasse verwaltet folgende interne Klassenvariablen:
 <br>
 <br>
 ```private Token token``` verwaltet das für das posten notwendige OAuth2 Access-Token. Dies ist ein Authorization Porotokoll, welches es App-Entwickler erlaubt, nach Bestätigung des Nutzers für diesen auf seinen Account zuzugreifen und diesen zu bearbeiten. Es muss vor einen Post mit ```setToken(Token token)``` gesetzt werden. 
