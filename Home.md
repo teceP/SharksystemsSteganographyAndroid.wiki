@@ -43,6 +43,8 @@ _Beispiel:_ Befindet sich in der message Liste bereits das Wort "Hund" und es wi
 ```public static final Integer DEFAULT_INTERVALL = 5```verwaltet das Such-Intervall in Minuten. Das bedeutet das nach 5 Minuten für jedes Keyword im ```SocialMediaModel```neu gesucht wird.
 <br>
 <br>
+
+### Abstraktionen
 Die jeweiligen Abstraktionen (Reddit und Imgur) verwalten die Social Media abhängigen Verbindung-Services. Reddits Verbindungs-Service ist hierbei die Klassenvariable ```private RedditSubscriptionDeamon redditSubscriptionDeamon```. Analog dazu verwaltet Imgur einen Verbindungs-Service in der Klassenvaribale ```private ImgurSubscriptionDeamon imgurSubscriptionDeamon```.
 
       
