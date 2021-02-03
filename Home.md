@@ -51,6 +51,30 @@ Die jeweiligen Abstraktionen (Reddit und Imgur) beinhalten bzw. verwalten die So
 ### Unterstützte Implementationen
 Reddit und Imgur werden unterstützt.
 
+### Authentifizierung
+Zur Authentifizierung bieten Reddit und Imgur den OAuth2-Flow an.
+Dieser wird in [RFC6749](https://tools.ietf.org/html/rfc6749) beschrieben.
+
+Die Funktionen ```authorize()```, ```token()``` und ```refresh()``` müssen für jeden
+Provider (Reddit, Imgur, ...) implementiert werden. 
+Da die Provider unterschiedliche Parameter erwarten und senden ist es nicht möglich eine Implementierung für alle zu schreiben.
+
+* authorize() -> Nutzer Autorisieren und somit den Token bekommen
+* token() -> Mit dem Token von authorize() den Access Token anfordern. Mit diesem kann der Nutzer die Endpunkte der jeweiligen API ansprechen
+* refresh() -> Wenn der Access Token abgelaufen ist (meistens 60 Minuten), kann mit der Methode ein neuer Token, ohne erneute Anmeldung, verlangt werden 
+
+Wird ein weiterer Provider gewünscht, reicht es, muss die absrakte Klasse ```BasicAbstractAuthStrategy``` erweitert werden.
+In der Klasse befindet sich ein Objekt der Klasse ```ÀuthInformation```. In diesem Objekt können alle Parameter untergracht werden,
+welche typischerweise während des OAuth2-Flows benötigt werden.
+Die drei oben genannten Methoden sind bereits in dieser Klasse definiert, sind jedoch ebenfalls abstrakt und müssen zwingend implementiert werden. Sie werden für den OAuth2-Flow auf jeden Fall benötigt.
+
+Des weiterem befinden sich folgende Methoden in dieser abstrakten Klasse:
+* applyTokenInformation() -> Das TokenInformation Objekt wird in den SharedPreferences (als Json-String) persistiert
+* getTokenInformation() -> Gibt das gespeicherte TokenInformation für ein Provider/Netzwerk zurück
+* clearTokens() -> Löscht alle TokenInformation Objekte aus den SharedPreferences
+
+Da hier praktisch 1:1 das OAuth2 Verfahren benutzt wird, können alle Informationen zu den verschiedenen Tokens, Methoden, Parametern etc. in dem entsprechenden [RFC6749](https://tools.ietf.org/html/rfc6749) gefunden werden.
+
 # Android
 
 ## ImageSteg
