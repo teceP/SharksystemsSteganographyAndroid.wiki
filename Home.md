@@ -188,7 +188,7 @@ Im Rahmen der Tests wurden keine Ungenauigkeiten festgestellt, wenn diese beiden
 
 ```
 computeImage = (Button) findViewById(R.id.stegImageComputeStegButton);
-        computeImage.setOnClickListener(new View.OnClickListener() {
+computeImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 try {
