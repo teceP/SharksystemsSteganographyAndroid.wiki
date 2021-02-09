@@ -177,3 +177,32 @@ Im Rahmen der Tests wurden keine Ungenauigkeiten festgestellt, wenn diese beiden
 2. 	Wenn ein Bild genutzt werden soll, dessen Farbraum nicht sRGB ist, wird dieser auf sRGB 		gesetzt
 	- 	dafür wird API Level 29 benötigt. Sollte das Gerät dies nicht erfüllen, wird die 				Bearbeitung dennoch fortgesetzt
 3. 	Wenn bei der Verschlüsselung Ungenauigkeiten festgestellt werden, wird die Bearbeitung 			abgebrochen und eine Exception geworfen.
+
+
+
+
+
+### Use Case/Example Code
+
+1. Steganographieren eines Bildes
+
+```
+computeImage = (Button) findViewById(R.id.stegImageComputeStegButton);
+        computeImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                try {
+                    steganographyArray =  computeSteganographyArrayFromByteArray(getUriMimType(rawFileUri), getBytesFromUri(rawFileUri), messageEditText.getText().toString().getBytes());
+                    if(getUriMimType(rawFileUri).equals("png")) {
+                        setImageViewFromByteArray(steganographyArray, encodedImageView);
+                    }
+                    if(getUriMimType(rawFileUri).equals("gif")) {
+                        setImageViewFromByteArray(steganographyArray, encodedGifImageView);
+                    }
+                } catch (BitmapInaccuracyException e) {
+                    e.printStackTrace();
+                    Toast.makeText(getStegImageActivity(), "This image will not work due to Bitmap inaccuracies", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+```
