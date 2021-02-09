@@ -185,7 +185,7 @@ Im Rahmen der Tests wurden keine Ungenauigkeiten festgestellt, wenn diese beiden
 ### Use Case/Example Code
 
 1. Steganographieren eines Bildes
-Das Bild liegt vor in Form einer URI Pfads. Für komplettes Beispiel: siehe Beispiel App
+Das Bild liegt vor in Form einer URI Pfads. Für komplettes Beispiel: siehe Beispiel App StegImageActivity
 ```
 computeImage = (Button) findViewById(R.id.stegImageComputeStegButton);
 computeImage.setOnClickListener(new View.OnClickListener() {
