@@ -185,13 +185,14 @@ Im Rahmen der Tests wurden keine Ungenauigkeiten festgestellt, wenn diese beiden
 ### Use Case/Example Code
 
 1. Steganographieren eines Bildes
-
+Das Bild liegt vor in Form einer URI Pfads. Für komplettes Beispiel: siehe Beispiel App
 ```
 computeImage = (Button) findViewById(R.id.stegImageComputeStegButton);
 computeImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 try {
+                    //das byte[] steganographyArray wird berechnet
                     steganographyArray =  computeSteganographyArrayFromByteArray(getUriMimType(rawFileUri), getBytesFromUri(rawFileUri), messageEditText.getText().toString().getBytes());
                     if(getUriMimType(rawFileUri).equals("png")) {
                         setImageViewFromByteArray(steganographyArray, encodedImageView);
@@ -206,3 +207,5 @@ computeImage.setOnClickListener(new View.OnClickListener() {
             }
         });
 ```
+
+2. 
