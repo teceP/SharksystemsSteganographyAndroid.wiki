@@ -99,7 +99,7 @@ Will man hier noch MP3 und ähnliches hinzufügen müsste man eine Falluntersche
 [Diese Klasse](https://tecep.github.io/SharksystemsSteganographyAndroid/de/htw/berlin/steganography/steganography/image/ImageSteg.html) (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in Bildern. Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
 
 ## Unterstützte Formate
-Unterstützt wird ausschließlich das Format PNG mit einer Bittiefe von 24 oder 32 (siehe [Erklärungen LINK](#Erklärungen)).
+Unterstützt wird ausschließlich das Format PNG mit einer Bittiefe von 24 oder 32 (siehe [Erklärungen](#Erklärungen)).
 
 ## Verwendeter Algorithmus
 Der zur Verschlüsselung verwendete Algorithmus wurde im Rahmen des zugehörigen [Projekts](https://github.com/enricoDec/ProjektStudiumSteganography) entwickelt, seine Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) erklärt, seine Implementation findet sich hier [(PixelBit)](https://tecep.github.io/SharksystemsSteganographyAndroid/de/htw/berlin/steganography/steganography/image/encoders/PixelBit.html).
