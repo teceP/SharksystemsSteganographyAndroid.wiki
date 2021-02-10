@@ -44,6 +44,9 @@ _Beispiel:_ Befindet sich in der message Liste bereits das Wort "Hund" und es wi
 <br>
 <br>
 
+### Funktionen
+
+
 ### Abstraktionen
 Die jeweiligen Abstraktionen (Reddit und Imgur) beinhalten bzw. verwalten die Social Media abhängigen Verbindung-Services. Reddits Subscription-Service ist hierbei die Klassenvariable ```private RedditSubscriptionDeamon redditSubscriptionDeamon```. Analog dazu verwaltet Imgur einen Subscription-Service in der Klassenvariable ```private ImgurSubscriptionDeamon imgurSubscriptionDeamon```.
 
