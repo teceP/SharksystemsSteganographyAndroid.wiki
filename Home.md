@@ -44,7 +44,7 @@ _Beispiel:_ Befindet sich in der message Liste bereits das Wort "Hund" und es wi
 <br>
 <br>
 
-### Funktionen
+
 
 
 ### Abstraktionen
@@ -89,6 +89,11 @@ Eine Vorimplementation(JSONPersistentWriter) ist für Android bereits vorhanden.
 <br><br>
 Verbesserungen: 
 Zurzeit muss, wenn ein neues Keyword subscribed, removed etc. wird, diese Aktion einmal für das SocialMedia an sich durchgeführt werden und seperat für den JSONPersistentManager. Hier könnte man einen Setter für das SocialMedia setzen, der dies dann automatisch übernimmt, falls gewollt.
+
+
+### Verbesserungen
+Da in der Android Version nur PNGs funktionieren werden die Bytearrays, welche durch das SocialMedia gefunden werden, direkt and die BaseUtil übergeben und in der BaseUtil gedecoded.
+Will man hier noch MP3 und ähnliches hinzufügen müsste man eine Fallunterscheidung der Datentypen hinzufügen.
 
 # ImageSteg
 [Diese Klasse](https://tecep.github.io/SharksystemsSteganographyAndroid/de/htw/berlin/steganography/steganography/image/ImageSteg.html) (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in Bildern. Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
