@@ -4,7 +4,7 @@
 # Usage Guides
 
 ### SocialMedia
-- [Reddit & Imgur](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur)
+- [Einleitung](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur#Einleitung)
 
 ### Steganography
 - [ImageSteg](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/ImageSteg)
