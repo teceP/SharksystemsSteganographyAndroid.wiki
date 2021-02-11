@@ -10,7 +10,7 @@
 - [ImageSteg](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/ImageSteg)
 
 ### Code Examples
-- [Code Examples](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Examples-Use-Cases)
+- [Code Examples](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Code-Examples)
 
 # JavaDoc
 - [JavaDoc](https://tecep.github.io/SharksystemsSteganographyAndroid/)
