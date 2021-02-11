@@ -29,4 +29,10 @@ Zum Serialisierung und Deserialisierung wurde GSON.
 
 ## Repository
 
+1. Klonen des Github-Repositories: ```git clone https://github.com/teceP/SharksystemsSteganographyAndroid.git```
+2. Repository mit Android Studio öffnen
+3. Im Gradle-Reiter auf das Gradle-Symbol drücken und ```gradlew assemble``` ausführen
+4. Anschließend werden 2 Dateien unter ```your-path\SharksystemsSteganographyAndroid\app\build\outputs\aar``` erstellt: ```app-debug.aar``` ```app-release.aar```
+5. Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden.
+
 ## ZIP-Ordner
