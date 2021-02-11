@@ -33,6 +33,25 @@ Zum Serialisierung und Deserialisierung wurde GSON.
 2. Repository mit Android Studio öffnen
 3. Im Gradle-Reiter auf das Gradle-Symbol drücken und ```gradlew assemble``` ausführen
 4. Anschließend werden 2 Dateien unter ```your-path\SharksystemsSteganographyAndroid\app\build\outputs\aar``` erstellt: ```app-debug.aar``` ```app-release.aar```
-5. Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden.
 
-## ZIP-Ordner
+Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden. 
+
+## Zip-Ordner
+
+Eine bereits gebuildete .aar-Datei steht in den [https://github.com/teceP/SharksystemsSteganographyAndroid/releases](Releases) zur Verfügung.<br>
+Der Zip-Ordner muss einfach runtergeladen und entpackt werden.<br>
+Anschließend muss wie im Schritt "AAR in ein eigenes Projekt einbinden" fortgefahren werden.<br>
+Der Link ist mit dem Link zum Ordner zu ersetzen, in dem der Zip Ordner entpackt wurde und wo sich die .aar befindet.
+
+## AAR in ein eigenes Projekt einbinden
+
+Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schritt "Repository" oder "ZIP-Ordner").
+
+* File -> Project Structure -> Dependencies: Hier auf das im Bild markierte + drücken:
+![](https://i.imgur.com/lFjkCsc.jpg)
+
+* Jar-Dependency auswählen und den Ordner + "app-release.aar" als Path angeben:<br>
+![](https://i.ibb.co/zRxkHQs/2img.jpg)
+
+Anschließend mit OK und Apply bestätigen.
+Die Android Library kann nun genutzt werden.
