@@ -3,10 +3,10 @@
 
 # Usage Guides
 
-## SocialMedia
+### SocialMedia
 - [Reddit](LINK)
 
-## Steganography
+### Steganography
 - [ImageSteg](LINK)
 
 # JavaDoc
