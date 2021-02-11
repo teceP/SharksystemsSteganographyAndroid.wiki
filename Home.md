@@ -387,3 +387,17 @@ SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.unsubscribeKeyword(keyword);
 JSONPersistentManager.getInstance().removeKeywordForAPI(APINames.REDDIT,keyword);
 ```
+
+6. Startet die suche auf Reddit für alle susbcribed Keywords im JSONPersistentManager für reddit, und gibt die Ergebnisse an ```implSocialMediaResults```
+```
+ //sets a SocialMediaModel, if you have keywords and lastTimChecked save you can either
+        //set them via the SocialMediaModel itself or via the SocialMedia Controller
+
+        SocialMediaModel redditModel = new SocialMediaModel();
+        redditModel.putAllSubscribedKeywordsAndLastTimeChecked(JSONPersistentManager.getInstance().getKeywordAndLastTimeCheckedMapForAPI(APINames.REDDIT));
+        reddit = new Reddit(redditModel);
+
+        //adds implSocialMediaResults as Listener. implSocialMediaResults will get updated on
+        //the decoded Messages and when a lastTimeChecked for a specific keyword has changed
+        reddit.addAsListener(implSocialMediaResults);
+```
