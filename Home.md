@@ -1,8 +1,7 @@
 Welcome to the SharksystemsSteganographyAndroid wiki!
 
 SharksystemsSteganographyAndroid ist ein Projekt zum verstecken, veröffentlichen und finden von Nachrichten in sozialen Netzwerken.
-Die Bibliothek enthält Java-Klassen speziell für Android und ist nicht lauffähig auf der Java RE. Für die Java Version check hier:
-LINK
+Die Bibliothek enthält Java-Klassen speziell für Android und ist nicht lauffähig auf der Java RE. Die Java Version dieses Projekts findet sich [hier](https://github.com/enricoDec/ProjektStudiumSteganography)
 <br>
 <br>
 Die Bibliothek enthält:
