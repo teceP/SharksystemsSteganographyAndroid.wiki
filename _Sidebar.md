@@ -7,7 +7,7 @@
 - [Reddit](LINK)
 
 ### Steganography
-- [ImageSteg](LINK)
+- [ImageSteg](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/ImageSteg)
 
 # JavaDoc
 - [JavaDoc](https://tecep.github.io/SharksystemsSteganographyAndroid/)
