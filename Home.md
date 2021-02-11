@@ -242,7 +242,7 @@ Sollten solche Farbunterschiede jedoch nur in Randbereichen von Flächen auftret
 ### Use Case/Example Code
 
 1. Steganographieren eines Bildes
-Das Bild liegt vor in Form einer URI Pfads. Für komplettes Beispiel: siehe Beispiel App StegImageActivity
+Das Bild liegt vor in Form einer URI Pfads. Für komplettes Beispiel: siehe Beispiel App [StegImageActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/StegImageActivity.java)
 ```
 computeImage = (Button) findViewById(R.id.stegImageComputeStegButton);
 computeImage.setOnClickListener(new View.OnClickListener() {
