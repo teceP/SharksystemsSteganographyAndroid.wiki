@@ -82,7 +82,7 @@ Da hier praktisch 1:1 das OAuth2 Verfahren benutzt wird, können alle Informatio
 ### OAuthMainActivity
 
 Der Flow ist in der OAuthMainActivity ausimplementiert. Funktionsfähig sind hierbei Reddit und Imgur. Um diese Vorimplementation zu nutzen muss die OAuthMainAcitvity via Intent aufgerufen werden, und ihr 2 Parameter via Extras übergeben werden.<br>
-Der OAuthMainAcitvity muss mit dem Extra ```intent.putExtra("selectedNetwork",network);``` übergeben werden, um welches network es sich handelt. Hierbei ist der network string der Name des SocialMedias in kleinbuchstaben.<br>
+Der OAuthMainAcitvity muss mit dem Extra ```intent.putExtra("selectedNetwork",network);``` übergeben werden, um welches network es sich handelt. Hierbei ist der network string der Name des SocialMedias in Kleinbuchstaben.<br>
 Ihr muss außerdem mitgegeben werden, welche Activity sie bei erfolgreicher Authenitifzierung aufrufen und das AccesToken übergeben soll.
 Hierfür wird ```intent.putExtra("activityToCall", activityToCall);```verwendet.<br>
 Die zu callende Activity erhält das Netzwerk, für welches dieses AccesToken gilt als String über das Extra ```selectedNetworkString = getIntent().getStringExtra("selectedNetwork");``` und den AccesToken über das Extra ```accesToken = getIntent().getStringExtra("accesToken");```. Dieses Kann dem SocialMedia via ```setToken(new Token(accesToken))``` übergeben werden um etwas hochzuladen
@@ -380,6 +380,14 @@ uploadFileBtn.setOnClickListener(new View.OnClickListener() {
 SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.subscribeToKeyword("test");
 ```
+3.1 Um ein gültiges AccesToken für Reddit zu bekommen kann die OAuthMainActivity verwendet werden. Diese wird mit den Parametern "selectedNetwork":"reddit" und die zu "activityToCall":"UploadFileActivity" aufgerufen.
+```
+Intent intent = new Intent(this, OAuthMainActivity.class);
+        intent.putExtra("selectedNetwork","reddit);
+        intent.putExtra("activityToCall", "UploadFileActivity");
+        startActivity(intent);
+```
+Die UploadFileActivity bekommt nun das gültige AccesToken in dem Extra "accesToken". Das Netzwerk für welches dieses Token gilt wird via das Extra "selectedNetwork" in Kleinbuchstaben übergeben.
 4. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden, dieses soll ebenfalls persistiert werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
 String keyword = "test";
