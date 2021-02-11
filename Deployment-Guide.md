@@ -34,7 +34,8 @@ Zum Serialisierung und Deserialisierung wurde GSON.
 3. Im Gradle-Reiter auf das Gradle-Symbol drücken und ```gradlew assemble``` ausführen
 4. Anschließend werden 2 Dateien unter ```your-path\SharksystemsSteganographyAndroid\app\build\outputs\aar``` erstellt: ```app-debug.aar``` ```app-release.aar```
 
-Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden. 
+Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden.<br>
+Dafür muss wie im Schritt "AAR in ein eigenes Projekt einbinden" fortgefahren werden.
 
 ## Zip-Ordner
 
