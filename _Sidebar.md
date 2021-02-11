@@ -1,6 +1,13 @@
-# App
-- [dieses Interface]()
-- [und jenes]()
+# Deployment
+- [Deployment]()
 
-## ImageSteg
-- [Doku]()
+# Usage Guides
+
+## SocialMedia
+- [Reddit](LINK)
+
+## Steganography
+- [ImageSteg](LINK)
+
+# JavaDoc
+- [JavaDoc](https://tecep.github.io/SharksystemsSteganographyAndroid/)
