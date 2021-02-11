@@ -289,7 +289,7 @@ private byte[] computeSteganographyArrayFromByteArray(String mimeType, byte[] in
 ```
 
 2. Dekodieren eines stegaongraphierten Bildes
-Das Bild liegt in Form eines UI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App 
+Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App [StegImageActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/StegImageActivity.java)
 
 ```
  decodeImageButton = (Button) findViewById(R.id.stegImageDecodeButtonId);
