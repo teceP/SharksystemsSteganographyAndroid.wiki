@@ -320,7 +320,7 @@ Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beis
 Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App
 ```
 uploadFileBtn = (Button) findViewById(R.id.uploadFileButtonId);
-        uploadFileBtn.setOnClickListener(new View.OnClickListener() {
+uploadFileBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
@@ -359,11 +359,6 @@ uploadFileBtn = (Button) findViewById(R.id.uploadFileButtonId);
                                     e.printStackTrace();
                                 }
                             }
-
-
-
-
-
                         }
                     }
                 };
