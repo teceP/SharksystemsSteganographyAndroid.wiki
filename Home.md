@@ -264,6 +264,29 @@ computeImage.setOnClickListener(new View.OnClickListener() {
             }
         });
 ```
+```
+private byte[] computeSteganographyArrayFromByteArray(String mimeType, byte[] inputData, byte[] message) throws BitmapInaccuracyException {
+        try {
+            if(mimeType.equals("png")) {
+                Log.i("no stegano img size", String.valueOf(inputData.length));
+
+                Steganography steganography = new ImageSteg();
+                return steganography.encode(inputData, message);
+
+            }
+
+        } catch (MediaNotFoundException e) {
+            e.printStackTrace();
+        } catch (UnsupportedMediaTypeException e) {
+            e.printStackTrace();
+        } catch (MediaCapacityException e) {
+            e.printStackTrace();
+        } catch (MediaReassemblingException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+```
 
 2. Dekodieren eines stegaongraphierten Bildes
 Das Bild liegt in Form eines UI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App 
