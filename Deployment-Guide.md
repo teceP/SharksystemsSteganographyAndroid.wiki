@@ -19,8 +19,16 @@ Für Imgur ist im Prinzip alles implementiert. Momentan scheitert es nur an eine
 Der Upload eines Bildes und die Suche funktionieren.
 
 # Dependencies
+AARs werden ohne Dependencys gebaut. Aus diesem Grund müssen die Librarys, die dieses Porjekt verwendet ebenfalls in die App importiert werden:
+```
+implementation 'com.google.code.gson:gson:2.8.6'
+implementation("com.squareup.okhttp3:okhttp:4.9.0")
+implementation 'commons-io:commons-io:2.6'
+implementation 'com.fasterxml.jackson.core:jackson-core:2.10.1'
+implementation 'com.fasterxml.jackson.core:jackson-databind:2.10.1'
+```
 Um Requests an die jeweiligen API's der Sozialen Netzwerke zu senden wurde OkHttp3 verwendet.
-Zum Serialisierung und Deserialisierung wurde GSON.
+Zum Serialisierung und Deserialisierung wurde GSON bzw. Jackson.
 
 **Todo Png Dependencies**
 
