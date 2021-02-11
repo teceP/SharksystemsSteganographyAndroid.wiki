@@ -56,3 +56,7 @@ Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schr
 
 Anschließend mit OK und Apply bestätigen.
 Die Android Library kann nun genutzt werden.
+
+# Test Applikation
+
+Eine Test Applikation, die diese Library verwendet existiert bereits und kann hier gefunden werden: [StegaExampleApp](https://github.com/robertd99/StegaExampleApp)
