@@ -2,14 +2,13 @@
 
 ## Einleitung
 
-Diese Android Bibliothek bietet dem Nutzer die Möglichkeit Bilder im PNG Format stenographisch zu bearbeiten.
+Diese Android Bibliothek bietet dem Nutzer die Möglichkeit Bilder im PNG Format steganographisch zu bearbeiten.
 In dem Bild können geheime Informationen untergebracht werden, welche anschließend wahlweise auf (Stand 02.2021) Reddit oder Imgur automatisch hochgeladen werden können.
 
-Des weiteren ist es möglich, nach bestimmten, selbst definierbaren Hashtags/Keywords automatisch in einem selbst definierbaren Intervall zu suchen und so verborgene Nachricht zu finden und zu entschlüsseln.
+Des Weiteren ist es möglich, nach bestimmten, selbst definierbaren Hashtags/Keywords automatisch in einem selbst definierbaren Intervall zu suchen und so verborgene Nachricht zu finden und zu entschlüsseln.
 
 ## Steganographie
-
-**Todo Steganographie**
+Es können Bilder des Formats PNG steganografisch bearbeitet werden. En- und Dekodieren von Nachrichten beliebiger Art werden von der Klasse `ImageSteg` übernommen. Ihre Funktionsweise und Verwendung wird [hier](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/ImageSteg) genauer erklärt.
 
 ## Social Media Dienste
 Um die bearbeiteten Bilder zu verbreiten bieten sich Soziale Netzwerke sehr gut an. Auf den Netzwerken können Bilder hoch- und runtergeladen werden.
