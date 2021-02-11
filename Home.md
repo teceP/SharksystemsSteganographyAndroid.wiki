@@ -375,11 +375,7 @@ uploadFileBtn.setOnClickListener(new View.OnClickListener() {
  }
         });
 ``` 
-3. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
-```
-SocialMedia socialMedia = new Reddit(new SocialMediaModel());
-socialMedia.subscribeToKeyword("test");
-```
+
 3.1 Um ein gültiges AccesToken für Reddit zu bekommen kann die OAuthMainActivity verwendet werden. Diese wird mit den Parametern "selectedNetwork":"reddit" und die zu "activityToCall":"UploadFileActivity" aufgerufen.
 ```
 Intent intent = new Intent(this, OAuthMainActivity.class);
@@ -388,14 +384,20 @@ Intent intent = new Intent(this, OAuthMainActivity.class);
         startActivity(intent);
 ```
 Die UploadFileActivity bekommt nun das gültige AccesToken in dem Extra "accesToken". Das Netzwerk für welches dieses Token gilt wird via das Extra "selectedNetwork" in Kleinbuchstaben übergeben.
-4. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden, dieses soll ebenfalls persistiert werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
+
+4. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
+```
+SocialMedia socialMedia = new Reddit(new SocialMediaModel());
+socialMedia.subscribeToKeyword("test");
+```
+5. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden, dieses soll ebenfalls persistiert werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
 String keyword = "test";
 SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.subscribeToKeyword(keyword);
 JSONPersistentManager.getInstance().addKeywordForApi(APINames.REDDIT,keyword);
 ```
-5. Auf ein SocialMedia Reddit soll das keyword "test" entfernt werden und der JSONManager aktuellisiert werden.
+6. Auf ein SocialMedia Reddit soll das keyword "test" entfernt werden und der JSONManager aktuellisiert werden.
 Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
 String keyword = "test";
@@ -404,7 +406,7 @@ socialMedia.unsubscribeKeyword(keyword);
 JSONPersistentManager.getInstance().removeKeywordForAPI(APINames.REDDIT,keyword);
 ```
 
-6. Startet die suche auf Reddit für alle susbcribed Keywords im JSONPersistentManager für reddit, und gibt die Ergebnisse an ```implSocialMediaResults```. Für Komplettes Beispiel: siehe Beispiel App [ManageSocialMediasActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/ManageSocialMediasActivity.java)
+7. Startet die suche auf Reddit für alle susbcribed Keywords im JSONPersistentManager für reddit, und gibt die Ergebnisse an ```implSocialMediaResults```. Für Komplettes Beispiel: siehe Beispiel App [ManageSocialMediasActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/ManageSocialMediasActivity.java)
 ```
 //sets a SocialMediaModel, if you have keywords and lastTimChecked save you can either
 //set them via the SocialMediaModel itself or via the SocialMedia Controller
