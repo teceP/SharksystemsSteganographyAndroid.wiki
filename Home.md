@@ -52,7 +52,7 @@ Die jeweiligen Abstraktionen (Reddit und Imgur) beinhalten bzw. verwalten die So
 
       
 ### Unterstützte Implementationen
-Reddit und Imgur werden unterstützt.
+Reddit wird unterstützt.
 
 ### Authentifizierung
 Zur Authentifizierung bieten Reddit und Imgur den OAuth2-Flow an.
