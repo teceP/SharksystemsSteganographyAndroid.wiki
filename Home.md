@@ -388,13 +388,13 @@ socialMedia.unsubscribeKeyword(keyword);
 JSONPersistentManager.getInstance().removeKeywordForAPI(APINames.REDDIT,keyword);
 ```
 
-6. Startet die suche auf Reddit für alle susbcribed Keywords im JSONPersistentManager für reddit, und gibt die Ergebnisse an ```implSocialMediaResults```
+6. Startet die suche auf Reddit für alle susbcribed Keywords im JSONPersistentManager für reddit, und gibt die Ergebnisse an ```implSocialMediaResults```. Für Komplettes Beispiel: siehe Beispiel App [ManageSocialMediasActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/ManageSocialMediasActivity.java)
 ```
 //sets a SocialMediaModel, if you have keywords and lastTimChecked save you can either
 //set them via the SocialMediaModel itself or via the SocialMedia Controller
 
 SocialMediaModel redditModel = new SocialMediaModel();
-        redditModel.putAllSubscribedKeywordsAndLastTimeChecked(JSONPersistentManager.getInstance().getKeywordAndLastTimeCheckedMapForAPI(APINames.REDDIT));
+redditModel.putAllSubscribedKeywordsAndLastTimeChecked(JSONPersistentManager.getInstance().getKeywordAndLastTimeCheckedMapForAPI(APINames.REDDIT));
 reddit = new Reddit(redditModel);
 
 //adds implSocialMediaResults as Listener. implSocialMediaResults will get updated on
