@@ -367,19 +367,20 @@ uploadFileBtn.setOnClickListener(new View.OnClickListener() {
  }
         });
 ``` 
-3. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden
+3. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
 SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.subscribeToKeyword("test");
 ```
-4. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden, dieses soll ebenfalls persistiert werden
+4. Auf ein SocialMedia Reddit soll ein Keyword "test" hinzugefügt werden, dieses soll ebenfalls persistiert werden. Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
 String keyword = "test";
 SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.subscribeToKeyword(keyword);
 JSONPersistentManager.getInstance().addKeywordForApi(APINames.REDDIT,keyword);
 ```
-5. Auf ein SocialMedia Reddit soll das keyword "test" entfernt werden und der JSONManager aktuellisiert werden
+5. Auf ein SocialMedia Reddit soll das keyword "test" entfernt werden und der JSONManager aktuellisiert werden.
+Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
 String keyword = "test";
 SocialMedia socialMedia = new Reddit(new SocialMediaModel());
