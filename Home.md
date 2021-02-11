@@ -315,3 +315,58 @@ Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beis
             }
         }); 
 ```
+
+3. Ein Bild soll steganographiert und hochgeladen werden auf Reddit
+Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App
+```
+uploadFileBtn = (Button) findViewById(R.id.uploadFileButtonId);
+        uploadFileBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+
+                Runnable run = new Runnable() {
+                    
+                            SocialMedia socialMedia = null;
+                            if(selectedNetworkString.equals("reddit")) {
+                                socialMedia = new Reddit(null);
+                            }
+                            if(selectedNetworkString.equals("imgur")){
+                                socialMedia = new Imgur(null);
+                            }
+                            socialMedia.setToken(new Token(accesToken, 999999999));
+
+                            byte[] steganographedBytes = null;
+                            if(getUriMimType(fullFileUri).equals("png")) {
+                                Steganography imageSteg = new ImageSteg();
+                                try {
+                                    steganographedBytes = imageSteg.encode(steganographyArray, enterMessage.getText().toString().getBytes());
+                                    Log.i("steganographedBytes size", String.valueOf(steganographedBytes.length));
+                                    Log.i("UploadFile bytes", String.valueOf(steganographedBytes.length));
+                                    boolean succesfullUpload =  socialMedia.postToSocialNetwork(steganographedBytes, MediaType.valueOf(getUriMimType(fullFileUri).toUpperCase()), enterSearchKeyword.getText().toString());
+
+                                    
+                                } catch (MediaNotFoundException e) {
+                                    e.printStackTrace();
+                                } catch (UnsupportedMediaTypeException e) {
+                                    e.printStackTrace();
+                                }
+                                catch (MediaReassemblingException e) {
+                                    e.printStackTrace();
+                                } catch (MediaCapacityException e) {
+                                    e.printStackTrace();
+                                } catch (BitmapInaccuracyException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+
+
+
+
+
+                        }
+                    }
+                };
+                Thread t = new Thread(run);
+                t.start();
+``` 
