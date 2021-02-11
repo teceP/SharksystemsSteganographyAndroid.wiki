@@ -265,4 +265,30 @@ computeImage.setOnClickListener(new View.OnClickListener() {
         });
 ```
 
-2. 
+2. Dekodieren eines stegaongraphierten Bildes
+Das Bild liegt in Form eines UI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App 
+
+```
+ decodeImageButton = (Button) findViewById(R.id.stegImageDecodeButtonId);
+        decodeImageButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                try {
+                    //if the Data is of type PNG
+                    if(getUriMimType(rawFileUri).equals("png") || getUriMimType(encodedFileUri).equals("png")) {
+                        //ImageSte() responsible for PNG Steganography
+                        Steganography imageSteg = new ImageSteg();
+                        byte[] decodedResult = imageSteg.decode(steganographyArray);
+                        decodedTextView.setText(new String(decodedResult));
+                    }
+                } catch (MediaNotFoundException e) {
+                    e.printStackTrace();
+                } catch (UnsupportedMediaTypeException e) {
+                    e.printStackTrace();
+                } catch (UnknownStegFormatException e) {
+                    e.printStackTrace();
+                }
+
+            }
+        }); 
+```
