@@ -364,4 +364,6 @@ uploadFileBtn.setOnClickListener(new View.OnClickListener() {
                 };
                 Thread t = new Thread(run);
                 t.start();
+ }
+        });
 ``` 
