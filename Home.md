@@ -317,7 +317,7 @@ Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beis
 ```
 
 3. Ein Bild soll steganographiert und hochgeladen werden auf Reddit
-Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App
+Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App [UploadFileActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/UploadFileActivity.java)
 ```
 uploadFileBtn = (Button) findViewById(R.id.uploadFileButtonId);
 uploadFileBtn.setOnClickListener(new View.OnClickListener() {
