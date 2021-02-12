@@ -14,7 +14,7 @@
 - [OAuthMainActivity](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur#OAuthMainActivity)
 - [Persistenz](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur#Persistenz)
 - [Nutzung](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur#Nutzung)
-- [Probleme/Verbesserung/Erweiterung](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur#Imgur Problem)
+- [Probleme/Verbesserung/Erweiterung](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Reddit-&-Imgur#Imgur-Problem)
 
 ### Steganography
 - [ImageSteg](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/ImageSteg)
