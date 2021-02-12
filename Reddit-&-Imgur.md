@@ -146,11 +146,7 @@ reddit.postToSocialNetwork(pngAsBytes, MediaType.PNG ,"katzenbilder");
 
 Hier ist zu sehen, dass vor dem Posten ein Token notwendig ist.
 Ohne diesen Token ist es nicht möglich ein Bild zu Posten. 
-Den Token bekommt man mithilfe der BasicAbstractAuthStrategy.
-
-# Benutzung BasicAbstractAuthStrategy
-
-
+Der Token wird mithilfe von der BasicAbstractAuthStrategy bzw. einer Implementierung davon geliefert.
 
 # Imgur Problem
 Auch Imgur ist bereits implementiert.<br>
