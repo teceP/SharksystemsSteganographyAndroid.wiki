@@ -41,12 +41,12 @@ Zum Serialisierung und Deserialisierung wurde GSON bzw. Jackson verwendet
 4. Anschließend werden 2 Dateien unter ```your-path\SharksystemsSteganographyAndroid\app\build\outputs\aar``` erstellt: ```app-debug.aar``` ```app-release.aar```
 
 Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden.<br>
-Dafür muss wie im Schritt "AAR in ein eigenes Projekt einbinden" fortgefahren werden.
+Dafür muss wie im Schritt [AAR in ein eigenes Projekt einbinden](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Deployment-Guide#aar-in-ein-eigenes-projekt-einbinden) fortgefahren werden.
 
 ## Release
 
 Eine bereits gebuildete .aar-Datei steht in den [https://github.com/teceP/SharksystemsSteganographyAndroid/releases](Releases) zur Verfügung.[Direkter Downloadlink.](https://github.com/teceP/SharksystemsSteganographyAndroid/releases/download/v1.0/app-release.aar)<br>
-Anschließend muss wie im Schritt "AAR in ein eigenes Projekt einbinden" fortgefahren werden.<br>
+Anschließend muss wie im Schritt [AAR in ein eigenes Projekt einbinden](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Deployment-Guide#aar-in-ein-eigenes-projekt-einbinden) fortgefahren werden.<br>
 Der Pfad ist mit dem Pfad zum Ordner zu ersetzen, in dem sich die .aar befindet.
 
 ## AAR in ein eigenes Projekt einbinden
