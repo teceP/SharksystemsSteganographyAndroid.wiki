@@ -6,7 +6,7 @@ Die Bibliothek enthält Java-Klassen speziell für Android und ist nicht lauffä
 <br>
 Die Bibliothek enthält:
 *  Interface ```Steganography``` zum verschlüssen von Nachrichten in Daten wie PNG Files.
-* Abstrakte Klasse ```SocialMedia``` zum publishen, suchen und decoden der Nachrichten
+* Abstrakte Klasse ```SocialMedia``` zum publishen von Daten sowie das suchen und decoden der Nachrichten
 *  fertige OAuth2 implementation für Reddit und Imgur
 * Implementation zum persistieren der Keywords und dazugehörigen letzten gecheckten Zeitpunkt
 
