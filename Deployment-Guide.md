@@ -30,7 +30,6 @@ implementation 'com.fasterxml.jackson.core:jackson-databind:2.10.1'
 Um Requests an die jeweiligen API's der Sozialen Netzwerke zu senden wurde OkHttp3 verwendet.
 Zum Serialisierung und Deserialisierung wurde GSON bzw. Jackson verwendet
 
-**Todo Png Dependencies**
 
 # Installation
 
@@ -55,7 +54,7 @@ Der Link ist mit dem Link zum Ordner zu ersetzen, in dem der Zip Ordner entpackt
 
 Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schritt "Repository" oder "ZIP-Ordner").
 
-* File -> Project Structure -> Dependencies: Hier auf das im Bild markierte + drücken:
+* File -> Project Structure -> Dependencies: Hier auf das im Bild markierte '+' drücken:
 ![](https://i.imgur.com/lFjkCsc.jpg)
 
 * Jar-Dependency auswählen und den Ordner + "app-release.aar" als Path angeben:<br>
@@ -66,4 +65,6 @@ Die Android Library kann nun genutzt werden.
 
 # Test Applikation
 
-Eine Test Applikation, die diese Library verwendet existiert bereits und kann hier gefunden werden: [StegaExampleApp](https://github.com/robertd99/StegaExampleApp)
+Eine Test Applikation, die diese Library verwendet existiert bereits und kann hier gefunden werden: [StegaExampleApp](https://github.com/robertd99/StegaExampleApp)<br>
+Hier muss der Pfad in den dependencies zur .aar-Datei angepasst werden:<br>
+![](https://i.imgur.com/gySYtik.jpeg)
