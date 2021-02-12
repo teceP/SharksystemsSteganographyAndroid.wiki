@@ -45,8 +45,7 @@ private byte[] computeSteganographyArrayFromByteArray(String mimeType, byte[] in
         return null;
     }
 ```
-<br>
-<br>
+
 
 2. Dekodieren eines stegaongraphierten Bildes
 Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App [StegImageActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/StegImageActivity.java)
@@ -75,8 +74,7 @@ Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beis
             }
         }); 
 ```
-<br>
-<br>
+
 3. Ein Bild soll steganographiert und hochgeladen werden auf Reddit
 Das Bild liegt in Form eines URI Pfads vor. Für Komplettes Beispiel: siehe Beispiel App [UploadFileActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/UploadFileActivity.java)
 ```
