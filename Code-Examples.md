@@ -162,8 +162,8 @@ SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.unsubscribeKeyword(keyword);
 JSONPersistentManager.getInstance().removeKeywordForAPI(APINames.REDDIT,keyword);
 ```
-<br>
-<br>
+
+
 7. Startet die suche auf Reddit für alle susbcribed Keywords im JSONPersistentManager für reddit, und gibt die Ergebnisse an ```
 implSocialMediaResults
 ```. Für Komplettes Beispiel: siehe Beispiel App [ManageSocialMediasActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/ManageSocialMediasActivity.java)
