@@ -43,12 +43,11 @@ Zum Serialisierung und Deserialisierung wurde GSON bzw. Jackson verwendet
 Die ```app-release.aar``` kann nun in einem anderen Android Projekt als Dependency hinzugefügt werden.<br>
 Dafür muss wie im Schritt "AAR in ein eigenes Projekt einbinden" fortgefahren werden.
 
-## Zip-Ordner
+## Release
 
-Eine bereits gebuildete .aar-Datei steht in den [https://github.com/teceP/SharksystemsSteganographyAndroid/releases](Releases) zur Verfügung.<br>
-Der Zip-Ordner muss einfach runtergeladen und entpackt werden.<br>
+Eine bereits gebuildete .aar-Datei steht in den [https://github.com/teceP/SharksystemsSteganographyAndroid/releases](Releases) zur Verfügung.[Direkter Downloadlink.](https://github.com/teceP/SharksystemsSteganographyAndroid/releases/download/v1.0/app-release.aar)<br>
 Anschließend muss wie im Schritt "AAR in ein eigenes Projekt einbinden" fortgefahren werden.<br>
-Der Link ist mit dem Link zum Ordner zu ersetzen, in dem der Zip Ordner entpackt wurde und wo sich die .aar befindet.
+Der Pfad ist mit dem Pfad zum Ordner zu ersetzen, in dem sich die .aar befindet.
 
 ## AAR in ein eigenes Projekt einbinden
 
