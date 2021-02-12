@@ -52,7 +52,7 @@ Der Pfad ist mit dem Pfad zum Ordner zu ersetzen, in dem sich die .aar befindet.
 
 ## AAR in ein eigenes Projekt einbinden
 
-Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schritt "Repository" oder "ZIP-Ordner").
+Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schritt [Repository](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Deployment-Guide#repository) oder "ZIP-Ordner").
 
 * File -> Project Structure -> Dependencies: Hier auf das im Bild markierte '+' drücken:
 ![](https://i.imgur.com/lFjkCsc.jpg)
