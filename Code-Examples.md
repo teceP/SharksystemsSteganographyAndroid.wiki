@@ -127,10 +127,12 @@ uploadFileBtn.setOnClickListener(new View.OnClickListener() {
                 t.start();
  }
         });
+
 ``` 
 
 
 3.1 Um ein gültiges AccesToken für Reddit zu bekommen kann die OAuthMainActivity verwendet werden. Diese wird mit den Parametern "selectedNetwork":"reddit" und die zu "activityToCall":"UploadFileActivity" aufgerufen.
+```
 Intent intent = new Intent(this, OAuthMainActivity.class);
         intent.putExtra("selectedNetwork","reddit);
         intent.putExtra("activityToCall", "UploadFileActivity");
