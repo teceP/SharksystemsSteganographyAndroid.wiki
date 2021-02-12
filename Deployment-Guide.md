@@ -28,7 +28,7 @@ implementation 'com.fasterxml.jackson.core:jackson-core:2.10.1'
 implementation 'com.fasterxml.jackson.core:jackson-databind:2.10.1'
 ```
 Um Requests an die jeweiligen API's der Sozialen Netzwerke zu senden wurde OkHttp3 verwendet.
-Zum Serialisierung und Deserialisierung wurde GSON bzw. Jackson.
+Zum Serialisierung und Deserialisierung wurde GSON bzw. Jackson verwendet
 
 **Todo Png Dependencies**
 
