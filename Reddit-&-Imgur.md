@@ -1,3 +1,8 @@
+# Copyright
+
+Um Datenschutzrichtlinien nicht zu brechen, sollte das Uploaden von Bildern nur mit nicht Copyrightgeschützen Bildern geschehen.
+Da die Library kein Geld mit den gedownloadeten Bildern macht, die Bilder nicht weiter verbreitet und spätestens nach dem extrahieren der verborgenen Nachricht wegschmeißt, werden hier keine Datenschutzrichtlinien gebrochen.
+
 # Einleitung
 
 Die abstrakte Klasse SocialMedia dient zum posten und suchen von Nachrichten in sozialen Netzwerken. Anschließend können Bilder auf geheime Nachrichten geprüft werden. Gefundene Nachrichten werden dem SocialMediaListener, welche sich bei dem jeweiligen SocialMedia als Observer geadded haben übergeben. Gesucht werden kann mit mehreren Keywords.
