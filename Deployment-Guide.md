@@ -45,7 +45,8 @@ Dafür muss wie im Schritt [AAR in ein eigenes Projekt einbinden](https://github
 
 ## Release
 
-Eine bereits gebuildete .aar-Datei steht in den [https://github.com/teceP/SharksystemsSteganographyAndroid/releases](Releases) zur Verfügung.[Direkter Downloadlink.](https://github.com/teceP/SharksystemsSteganographyAndroid/releases/download/v1.0/app-release.aar)<br>
+Eine bereits gebuildete .aar-Datei steht in den [https://github.com/teceP/SharksystemsSteganographyAndroid/releases](Releases) zur Verfügung.
+[Direkter Downloadlink.](https://github.com/teceP/SharksystemsSteganographyAndroid/releases/download/v1.0/app-release.aar)<br>
 Anschließend muss wie im Schritt [AAR in ein eigenes Projekt einbinden](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Deployment-Guide#aar-in-ein-eigenes-projekt-einbinden) fortgefahren werden.<br>
 Der Pfad ist mit dem Pfad zum Ordner zu ersetzen, in dem sich die .aar befindet.
 
@@ -62,7 +63,7 @@ Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schr
 Anschließend mit OK und Apply bestätigen.
 
 **WICHTIG:** [Vor der Benutzung müssen noch Dependencies eingebunden werden. ](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Deployment-Guide#dependencies)<br>
-Die Android Library kann nun genutzt werden.
+Wurde dieser Schritt ausgeführt, kann die Library benutzt werden.
 
 # Test Applikation
 
