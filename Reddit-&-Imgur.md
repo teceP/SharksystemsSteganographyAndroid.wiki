@@ -1,7 +1,7 @@
 # Einleitung
 
-Diese abstrakte Klasse SocialMedia dient zum posten, suchen und decoden der gefundenen Nachrichten in sozialen Netzwerken. Gefundene Nachrichten werden SocialMediaListener, welche sich bei dem jeweiligen SocialMedia als Observer geadded haben übergeben. Gesucht werden kann mit mehreren Keywords.
-<br><br>
+Die abstrakte Klasse SocialMedia dient zum posten und suchen von Nachrichten in sozialen Netzwerken. Anschließend können Bilder auf geheime Nachrichten geprüft werden. Gefundene Nachrichten werden dem SocialMediaListener, welche sich bei dem jeweiligen SocialMedia als Observer geadded haben übergeben. Gesucht werden kann mit mehreren Keywords.
+<br>
 
 Da alle implementierten Sozialen Netzwerke eine Abstrakte Klasse (SocialMedia) extenden und somit alle gleich funktionieren, wird die Benutzung nur anhand einer Implementierung (Reddit) vorgeführt.
 
