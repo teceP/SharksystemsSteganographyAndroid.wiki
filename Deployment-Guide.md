@@ -60,6 +60,8 @@ Es wird vorausgesetzt, dass die Library als .aar-Datei vorhanden ist (siehe Schr
 ![](https://i.ibb.co/zRxkHQs/2img.jpg)
 
 Anschließend mit OK und Apply bestätigen.
+
+**WICHTIG:** [Vor der Benutzung müssen noch Dependencies eingebunden werden. ](https://github.com/teceP/SharksystemsSteganographyAndroid/wiki/Deployment-Guide#dependencies)<br>
 Die Android Library kann nun genutzt werden.
 
 # Test Applikation
