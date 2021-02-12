@@ -152,8 +152,8 @@ String keyword = "test";
 SocialMedia socialMedia = new Reddit(new SocialMediaModel());
 socialMedia.subscribeToKeyword(keyword);
 JSONPersistentManager.getInstance().addKeywordForApi(APINames.REDDIT,keyword);
-```<br>
-<br>
+```
+
 6. Auf ein SocialMedia Reddit soll das keyword "test" entfernt werden und der JSONManager aktuellisiert werden.
 Für Komplettes Beispiel: siehe Beispiel App [AddRemoveKeywordActivity](https://github.com/robertd99/StegaExampleApp/blob/main/app/src/main/java/com/example/stegaexampleapp/AddRemoveKeywordActivity.java)
 ```
